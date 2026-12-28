@@ -13,22 +13,23 @@
     rel="stylesheet"
   />
 
-  <!-- D3.js v7 & TopoJSON Client v3 for crisp vector world map -->
+  <!-- D3.js v7, TopoJSON Client v3 & Marked (Markdown renderer) -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <style>
     /* ==========================================================================
-       Design Tokens — Warm Paper, Typewriter Black & Cobalt Blue
+       Design Tokens — Warm Off-White Paper, Crisp Ink Black & Klein Blue
        ========================================================================== */
     :root {
-      --bg-paper: #FAF9F5;
-      --ink-black: #181818;
-      --accent-blue: #2447C8;
-      --muted-ink: #6D6B66;
-      --map-land: #EAEAE6;
-      --map-border: #FAF9F5;
-      --hairline: rgba(24, 24, 24, 0.14);
+      --bg-paper: #FAF9F6;
+      --ink-black: #111111;
+      --accent-blue: #1B3F9B;
+      --muted-ink: #6A6863;
+      --map-land: #E8E6E1;
+      --map-border: #DFDDD7;
+      --hairline: rgba(17, 17, 17, 0.14);
 
       --font-display: 'Special Elite', 'Courier Prime', 'American Typewriter', monospace;
       --font-body: 'Courier Prime', 'Noto Serif SC', 'Courier New', monospace;
@@ -59,28 +60,28 @@
     }
 
     a:focus-visible, button:focus-visible {
-      box-shadow: 0 0 0 2px rgba(36, 71, 200, 0.35);
+      box-shadow: 0 0 0 2px rgba(27, 63, 155, 0.35);
       border-radius: 3px;
     }
 
     /* ==========================================================================
-       Header (Single Row: Large "Hic fui." on Left, "Memories  About" on Right)
+       Header (Single Clean Row: Large "Hic fui." on Left, "Memories  About" on Right)
        ========================================================================== */
     .site-header {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 36px 40px 16px;
+      padding: 40px 44px 18px;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 20px;
+      gap: 24px;
     }
 
     .brand-link {
       display: inline-block;
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      font-size: clamp(2.4rem, 4.6vw, 3.5rem);
       line-height: 1;
       letter-spacing: -0.01em;
       color: var(--ink-black);
@@ -100,14 +101,15 @@
 
     .site-nav {
       display: flex;
-      gap: 32px;
+      gap: 34px;
       align-items: center;
       flex-shrink: 0;
     }
 
+    /* Both links remain pure black at rest and ONLY turn Klein blue on :hover */
     .nav-link {
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: var(--ink-black);
       cursor: pointer;
       padding: 6px 2px;
@@ -124,9 +126,9 @@
        ========================================================================== */
     .main-stage {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 8px 40px 48px;
+      padding: 8px 44px 48px;
     }
 
     .view-section {
@@ -150,14 +152,14 @@
     }
 
     /* ==========================================================================
-       Memories View — Interactive Vector World Map
+       Memories View — Full-Bleed Minimalist Editorial World Map
        ========================================================================== */
     .map-canvas-shell {
       position: relative;
       width: 100%;
-      height: calc(100vh - 150px);
+      height: calc(100vh - 154px);
       min-height: 360px;
-      max-height: 680px;
+      max-height: 700px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -183,7 +185,7 @@
       vector-effect: non-scaling-stroke;
     }
 
-    /* City Pin & Raindrop Ripple */
+    /* Hollow City Markers & Delicate Klein Blue Water-Ripple Ring */
     .city-pin-group {
       cursor: pointer;
     }
@@ -196,8 +198,8 @@
     .city-dot {
       fill: var(--bg-paper);
       stroke: var(--ink-black);
-      stroke-width: 1.6px;
-      transition: stroke var(--ease-fast), fill var(--ease-fast);
+      stroke-width: 1.65px;
+      transition: stroke var(--ease-fast), stroke-width var(--ease-fast);
     }
 
     .city-ripple {
@@ -211,34 +213,34 @@
     .city-pin-group:hover .city-dot,
     .city-pin-group:focus .city-dot {
       stroke: var(--accent-blue);
-      fill: var(--accent-blue);
+      stroke-width: 2px;
     }
 
     .city-pin-group:hover .city-ripple,
     .city-pin-group:focus .city-ripple {
-      animation: raindropRipple 1.25s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      animation: waterRipple 1.3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
     }
 
-    @keyframes raindropRipple {
+    @keyframes waterRipple {
       0% {
         r: 5.5;
-        opacity: 0.72;
-        stroke-width: 1.4;
+        opacity: 0.75;
+        stroke-width: 1.35;
       }
       100% {
-        r: 18;
+        r: 19;
         opacity: 0;
         stroke-width: 0.5;
       }
     }
 
-    /* Crisp Typewriter Tooltip Above Pin */
+    /* Clean Typewriter Tooltip Above Pin */
     .map-tooltip {
       position: fixed;
       pointer-events: none;
       z-index: 60;
       padding: 6px 11px;
-      background-color: rgba(250, 249, 245, 0.96);
+      background-color: rgba(250, 249, 246, 0.96);
       border: 1px solid var(--accent-blue);
       border-radius: 3px;
       font-family: var(--font-display);
@@ -255,7 +257,7 @@
       transform: translate(-50%, -100%) translateY(-14px);
     }
 
-    /* Minimal Zoom Controls (Bottom-Right) */
+    /* Subtle Zoom Controls (Bottom-Right) */
     .zoom-controls {
       position: absolute;
       right: 6px;
@@ -267,11 +269,11 @@
     }
 
     .zoom-btn {
-      min-width: 32px;
+      min-width: 34px;
       height: 30px;
       padding: 0 8px;
-      background: rgba(250, 249, 245, 0.92);
-      border: 1px solid rgba(24, 24, 24, 0.25);
+      background: rgba(250, 249, 246, 0.92);
+      border: 1px solid rgba(17, 17, 17, 0.22);
       border-radius: 3px;
       font-family: var(--font-body);
       font-size: 13px;
@@ -289,7 +291,7 @@
     }
 
     /* ==========================================================================
-       City Post View (Centered Editorial Typewriter Journal)
+       City Post View (Centered Typewriter Editorial Journal)
        ========================================================================== */
     .article-shell {
       max-width: 680px;
@@ -332,7 +334,7 @@
       font-size: 0.86rem;
       color: var(--muted-ink);
       padding-bottom: 22px;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -341,58 +343,64 @@
     }
 
     .post-figure {
-      margin: 0 0 36px;
+      margin: 0 0 34px;
     }
 
-    .photo-frame {
+    .post-cover-img {
       width: 100%;
-      aspect-ratio: 16 / 10;
-      background-color: #F2F1EC;
-      border: 1px dashed rgba(24, 24, 24, 0.22);
-      border-radius: 3px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      overflow: hidden;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
+      max-height: 440px;
       object-fit: cover;
       display: block;
-    }
-
-    .photo-frame-title {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      color: var(--ink-black);
-    }
-
-    .photo-frame-hint {
-      font-size: 0.8rem;
-      color: var(--muted-ink);
-    }
-
-    .post-caption {
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: var(--muted-ink);
+      border-radius: 3px;
+      border: 1px solid var(--hairline);
     }
 
     .post-body {
       font-family: var(--font-body);
       font-size: 1.02rem;
-      line-height: 1.85;
+      line-height: 1.88;
+      color: var(--ink-black);
+    }
+
+    .post-body h2,
+    .post-body h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      margin: 28px 0 14px;
       color: var(--ink-black);
     }
 
     .post-body p {
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+    }
+
+    .post-body blockquote {
+      border-left: 2px solid var(--accent-blue);
+      padding-left: 16px;
+      margin: 22px 0;
+      color: var(--muted-ink);
+      font-style: italic;
+    }
+
+    .post-body ul,
+    .post-body ol {
+      margin: 0 0 20px 22px;
+    }
+
+    .post-body li {
+      margin-bottom: 8px;
+    }
+
+    .post-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 3px;
+      margin: 18px 0;
+      display: block;
+    }
+
+    .post-body a {
+      color: var(--accent-blue);
     }
 
     .post-footer-nav {
@@ -437,16 +445,12 @@
     .about-body {
       font-family: var(--font-body);
       font-size: 1.02rem;
-      line-height: 1.85;
+      line-height: 1.88;
       color: var(--ink-black);
     }
 
     .about-body p {
       margin-bottom: 20px;
-    }
-
-    .about-accent {
-      color: var(--accent-blue);
     }
 
     .about-index {
@@ -486,7 +490,7 @@
        ========================================================================== */
     @media (max-width: 720px) {
       .site-header {
-        padding: 24px 20px 12px;
+        padding: 26px 20px 12px;
       }
 
       .brand-link {
@@ -506,7 +510,7 @@
       }
 
       .map-canvas-shell {
-        height: calc(100vh - 125px);
+        height: calc(100vh - 126px);
         min-height: 300px;
       }
     }
@@ -515,7 +519,7 @@
 <body>
 
   <!-- ========================================================================
-       Header: Left "Hic fui." (Black + Blue Dot), Right "Memories" & "About"
+       Header: Left "Hic fui." (Black + Klein Blue Dot), Right "Memories" & "About"
        ======================================================================== -->
   <header class="site-header">
     <a href="#memories" class="brand-link" aria-label="Hic fui. Home">
@@ -555,18 +559,8 @@
     <!-- 3. About View -->
     <section id="view-about" class="view-section" aria-label="About">
       <div class="about-shell">
-        <h1 class="about-title">About<span class="post-title-dot">.</span></h1>
-        <div class="about-body">
-          <p>
-            <span class="about-accent">Hic fui</span> — Latin for <em>“I was here.”</em>
-            A quiet, personal notebook of cities passed through, sudden afternoon showers,
-            and small moments worth keeping on paper.
-          </p>
-          <p>
-            Every hollow circle on the map opens a short entry. No rankings, no hurried
-            checklists — just places remembered at their own pace.
-          </p>
-        </div>
+        <h1 class="about-title" id="about-title">About<span class="post-title-dot">.</span></h1>
+        <div class="about-body" id="about-body"></div>
 
         <div class="about-index">
           <div class="about-index-label">Pinned so far</div>
@@ -582,98 +576,229 @@
 
   <script>
     /* ==========================================================================
-       1. CITIES DATA — Edit or add new cities here!
-       ==========================================================================
-       To add a new city:
-       1. Copy one object below and paste it inside the CITIES array.
-       2. Update `id` (lowercase, no spaces), `name`, `coords: [longitude, latitude]`,
-          `date`, `weather`, `photo` (e.g. "images/kyoto.jpg" or ""), `caption`, and `paragraphs`.
+       1. Built-in Fallback Data (Used if external JSON files are not yet created)
        ========================================================================== */
-    const CITIES = [
+    const FALLBACK_CITIES = [
       {
         id: 'bangkok',
         name: 'Bangkok',
-        coords: [100.5018, 13.7563],
-        coordLabel: '13.7563° N, 100.5018° E',
+        lat: 13.7563,
+        lng: 100.5018,
         date: 'Autumn 2024',
         weather: 'Warm evening shower',
-        photo: '',
-        caption: 'Add a favorite photograph from Bangkok here (e.g. images/bangkok.jpg).',
-        paragraphs: [
-          'Bangkok arrives all at once: the humid scent of rain hitting warm asphalt, the hum of long-tail boats along the Chao Phraya, and neon reflections rippling across puddles before dusk.',
-          'Between temple courtyards and narrow alleys humming with street woks, the city moves at two speeds at the same time—unhurried over iced coffee in the morning, electric as soon as the sun drops.',
-          'Replace these sample paragraphs inside the CITIES array with your own notes, favorite neighborhoods, and memories from Bangkok.'
-        ]
+        cover: '',
+        body: [
+          'Bangkok arrives all at once: the humid scent of rain hitting warm asphalt, the low hum of long-tail boats along the Chao Phraya, and neon reflections rippling across puddles before dusk.',
+          'Between quiet temple courtyards and narrow alleys humming with street woks, the city moves at two speeds at the same time—unhurried over iced coffee in the morning, electric the moment the sun drops.'
+        ].join('\n\n')
       },
       {
         id: 'porto',
         name: 'Porto',
-        coords: [-8.6291, 41.1579],
-        coordLabel: '41.1579° N, 8.6291° W',
+        lat: 41.1579,
+        lng: -8.6291,
         date: 'Spring 2025',
         weather: 'Atlantic mist & light drizzle',
-        photo: '',
-        caption: 'Add a favorite photograph from Porto here (e.g. images/porto.jpg).',
-        paragraphs: [
+        cover: '',
+        body: [
           'Porto feels carved out of granite, blue-and-white azulejo tiles, and river mist. Every street seems to tilt downward toward the Douro, where iron arches frame the slow drift of Atlantic clouds.',
-          'When a fine rain sweeps in off the coast, the cobblestones turn glossy and the scent of warm pastel de nata drifts out from corner bakeries. It is a city best explored slowly, without checking the time.',
-          'Replace these sample paragraphs inside the CITIES array with your own stories and impressions from Porto.'
-        ]
+          'When a fine rain sweeps in off the coast, the cobblestones turn glossy and the scent of warm pastry drifts out from corner bakeries. It is a city best explored slowly, without checking the time.'
+        ].join('\n\n')
       },
       {
         id: 'napoli',
         name: 'Napoli',
-        coords: [14.2681, 40.8518],
-        coordLabel: '40.8518° N, 14.2681° E',
+        lat: 40.8518,
+        lng: 14.2681,
         date: 'Summer 2025',
         weather: 'Sea breeze after a brief shower',
-        photo: '',
-        caption: 'Add a favorite photograph from Napoli here (e.g. images/napoli.jpg).',
-        paragraphs: [
+        cover: '',
+        body: [
           'Napoli is unapologetically alive—laundry swaying high above narrow volcanic-stone alleys, espresso cups clinking at the counter, and the pale silhouette of Vesuvius resting across the bay.',
-          'Walking along the Lungomare after a passing shower, the sea air clears everything out. Every corner feels layered with centuries of history and an effortless, unscripted warmth.',
-          'Replace these sample paragraphs inside the CITIES array with your own memories from Napoli.'
-        ]
+          'Walking along the Lungomare after a passing shower, the sea air clears everything out. Every corner feels layered with centuries of history and an effortless, unscripted warmth.'
+        ].join('\n\n')
       },
       {
         id: 'brussels',
         name: 'Brussels',
-        coords: [4.3517, 50.8503],
-        coordLabel: '50.8503° N, 4.3517° E',
+        lat: 50.8503,
+        lng: 4.3517,
         date: 'Winter 2025',
         weather: 'Soft overcast & gentle rain',
-        photo: '',
-        caption: 'Add a favorite photograph from Brussels here (e.g. images/brussels.jpg).',
-        paragraphs: [
+        cover: '',
+        body: [
           'Brussels wears grey skies better than almost anywhere else. Under a soft northern drizzle, gilded facades and quiet Art Nouveau doorways glow like pages from an old sketchbook.',
-          'Ducking into a warm bookshop or a wooden-paneled café while rain taps lightly on the glass makes the whole afternoon slow down to a comfortable hush.',
-          'Replace these sample paragraphs inside the CITIES array with your own reflections from Brussels.'
-        ]
+          'Ducking into a warm bookshop or a wooden-paneled café while rain taps lightly on the glass makes the whole afternoon slow down to a comfortable hush.'
+        ].join('\n\n')
       }
     ];
 
+    const FALLBACK_ABOUT = {
+      title: 'About',
+      body: [
+        '**Hic fui** — Latin for *"I was here."* A quiet, personal notebook of cities passed through, sudden afternoon showers, and small moments worth keeping on paper.',
+        'Every hollow circle on the map opens a short entry. No rankings, no hurried checklists — just places remembered at their own pace.'
+      ].join('\n\n')
+    };
+
     /* ==========================================================================
-       2. DOM References
+       2. App State & DOM References
        ========================================================================== */
+    let CITIES = [];
+    let ABOUT_DATA = FALLBACK_ABOUT;
+
     const viewMemories = document.getElementById('view-memories');
     const viewPost = document.getElementById('view-post');
     const viewAbout = document.getElementById('view-about');
     const postContent = document.getElementById('post-content');
+    const aboutTitleEl = document.getElementById('about-title');
+    const aboutBodyEl = document.getElementById('about-body');
     const aboutCityList = document.getElementById('about-city-list');
     const tooltipEl = document.getElementById('map-tooltip');
 
     /* ==========================================================================
-       3. Populate About Page City Index
+       3. Markdown Renderer (marked CDN + Clean Built-in Fallback)
        ========================================================================== */
-    function renderAboutList() {
-      aboutCityList.innerHTML = CITIES.map(
-        (city) => `<li><a href="#${city.id}" class="about-city-link">${city.name}</a></li>`
-      ).join('');
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMarkdown(mdText) {
+      const source = typeof mdText === 'string' ? mdText.trim() : '';
+      if (!source) return '';
+
+      if (window.marked && typeof window.marked.parse === 'function') {
+        try {
+          return window.marked.parse(source, { breaks: true });
+        } catch (err) {
+          // Fall through to built-in parser
+        }
+      }
+
+      // Lightweight fallback Markdown parser
+      return source
+        .split(/\n{2,}/)
+        .map((block) => {
+          const safe = escapeHtml(block.trim())
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.+?)\*/g, '<em>$1</em>')
+            .replace(/\n/g, '<br />');
+          return `<p>${safe}</p>`;
+        })
+        .join('');
     }
 
     /* ==========================================================================
-       4. Render City Post View
+       4. External JSON Loader (Pages CMS Compatible: ./data/*.json -> ./*.json)
        ========================================================================== */
+    async function fetchFirstAvailableJson(urls) {
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, { cache: 'no-cache' });
+          if (!res.ok) continue;
+          return await res.json();
+        } catch (err) {
+          // Try next path
+        }
+      }
+      return null;
+    }
+
+    function slugify(text, fallbackIndex) {
+      const slug = String(text || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      return slug || `city-${fallbackIndex}`;
+    }
+
+    function formatCoordLabel(lat, lng) {
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return '';
+      const ns = lat >= 0 ? 'N' : 'S';
+      const ew = lng >= 0 ? 'E' : 'W';
+      return `${Math.abs(lat).toFixed(4)}° ${ns}, ${Math.abs(lng).toFixed(4)}° ${ew}`;
+    }
+
+    function normalizeCities(rawData) {
+      let list = null;
+      if (Array.isArray(rawData)) {
+        list = rawData;
+      } else if (rawData && Array.isArray(rawData.items)) {
+        list = rawData.items;
+      } else if (rawData && Array.isArray(rawData.cities)) {
+        list = rawData.cities;
+      }
+
+      const sourceList = list && list.length > 0 ? list : FALLBACK_CITIES;
+
+      return sourceList
+        .map((item, idx) => {
+          const lat = Number(
+            item.lat !== undefined ? item.lat : (Array.isArray(item.coords) ? item.coords[1] : NaN)
+          );
+          const lng = Number(
+            item.lng !== undefined ? item.lng : (Array.isArray(item.coords) ? item.coords[0] : NaN)
+          );
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+
+          const bodyText =
+            typeof item.body === 'string'
+              ? item.body
+              : Array.isArray(item.paragraphs)
+              ? item.paragraphs.join('\n\n')
+              : '';
+
+          return {
+            id: item.id ? String(item.id).toLowerCase() : slugify(item.name, idx),
+            name: item.name || `Place ${idx + 1}`,
+            coords: [lng, lat],
+            coordLabel: item.coordLabel || formatCoordLabel(lat, lng),
+            date: item.date || '',
+            weather: item.weather || '',
+            cover: item.cover || item.photo || '',
+            body: bodyText
+          };
+        })
+        .filter(Boolean);
+    }
+
+    async function loadSiteContent() {
+      const [rawCities, rawAbout] = await Promise.all([
+        fetchFirstAvailableJson(['./data/cities.json', './cities.json']),
+        fetchFirstAvailableJson(['./data/about.json', './about.json'])
+      ]);
+
+      CITIES = normalizeCities(rawCities);
+
+      if (rawAbout && typeof rawAbout === 'object') {
+        const aboutObj = Array.isArray(rawAbout.items) ? rawAbout.items[0] : rawAbout;
+        if (aboutObj && (aboutObj.title || aboutObj.body)) {
+          ABOUT_DATA = {
+            title: aboutObj.title || 'About',
+            body: aboutObj.body || FALLBACK_ABOUT.body
+          };
+        }
+      }
+    }
+
+    /* ==========================================================================
+       5. Render About View & City Post View
+       ========================================================================== */
+    function renderAboutView() {
+      const cleanTitle = String(ABOUT_DATA.title || 'About').replace(/\.$/, '');
+      aboutTitleEl.innerHTML = `${escapeHtml(cleanTitle)}<span class="post-title-dot">.</span>`;
+      aboutBodyEl.innerHTML = renderMarkdown(ABOUT_DATA.body);
+
+      aboutCityList.innerHTML = CITIES.map(
+        (city) => `<li><a href="#${encodeURIComponent(city.id)}" class="about-city-link">${escapeHtml(city.name)}</a></li>`
+      ).join('');
+    }
+
     function renderCityPost(cityId) {
       const index = CITIES.findIndex((c) => c.id === cityId);
       if (index === -1) {
@@ -685,50 +810,54 @@
       const prevCity = CITIES[(index - 1 + CITIES.length) % CITIES.length];
       const nextCity = CITIES[(index + 1) % CITIES.length];
 
-      const photoMarkup = city.photo
-        ? `<img src="${city.photo}" alt="${city.name}" onerror="this.parentElement.innerHTML='<span class=\\'photo-frame-title\\'>${city.name}</span><span class=\\'photo-frame-hint\\'>Image not found</span>'" />`
-        : `<span class="photo-frame-title">${city.name}</span>
-           <span class="photo-frame-hint">Photo frame — add an image path in CITIES</span>`;
+      // Build subtle metadata line (only include fields that are present)
+      const metaParts = [city.date, city.weather].filter((v) => String(v || '').trim().length > 0);
+      if (metaParts.length === 0 && city.coordLabel) {
+        metaParts.push(city.coordLabel);
+      }
 
-      const paragraphsMarkup = city.paragraphs.map((p) => `<p>${p}</p>`).join('');
+      const metaMarkup = metaParts.length
+        ? `<div class="post-meta">${metaParts
+            .map((part) => `<span>${escapeHtml(part)}</span>`)
+            .join('<span class="meta-sep">·</span>')}</div>`
+        : '';
+
+      const coverMarkup = city.cover
+        ? `<figure class="post-figure">
+             <img class="post-cover-img" src="${escapeHtml(city.cover)}" alt="${escapeHtml(city.name)}" onerror="this.parentElement.style.display='none'" />
+           </figure>`
+        : '';
+
+      const bodyHtml = renderMarkdown(city.body);
 
       postContent.innerHTML = `
-        <a href="#memories" class="back-link">← Memories</a>
+        <a href="#memories" class="back-link">← Back to map</a>
 
         <header>
-          <h1 class="post-title">${city.name}<span class="post-title-dot">.</span></h1>
-          <div class="post-meta">
-            <span>${city.coordLabel}</span>
-            <span class="meta-sep">·</span>
-            <span>${city.date}</span>
-            <span class="meta-sep">·</span>
-            <span>${city.weather}</span>
-          </div>
+          <h1 class="post-title">${escapeHtml(city.name)}<span class="post-title-dot">.</span></h1>
+          ${metaMarkup}
         </header>
 
-        <figure class="post-figure">
-          <div class="photo-frame">${photoMarkup}</div>
-          <figcaption class="post-caption">${city.caption}</figcaption>
-        </figure>
+        ${coverMarkup}
 
         <div class="post-body">
-          ${paragraphsMarkup}
+          ${bodyHtml}
         </div>
 
         <nav class="post-footer-nav" aria-label="Post navigation">
-          <a href="#${prevCity.id}" class="post-nav-link">← ${prevCity.name}</a>
+          <a href="#${encodeURIComponent(prevCity.id)}" class="post-nav-link">← ${escapeHtml(prevCity.name)}</a>
           <a href="#memories" class="post-nav-link">Map</a>
-          <a href="#${nextCity.id}" class="post-nav-link">${nextCity.name} →</a>
+          <a href="#${encodeURIComponent(nextCity.id)}" class="post-nav-link">${escapeHtml(nextCity.name)} →</a>
         </nav>
       `;
     }
 
     /* ==========================================================================
-       5. Hash Router (#memories, #about, #<city-id>)
+       6. Hash Router (#memories, #about, #<city-id>)
        ========================================================================== */
     function handleRoute() {
       hideTooltip();
-      const hash = (window.location.hash || '#memories').replace('#', '').toLowerCase();
+      const hash = decodeURIComponent((window.location.hash || '#memories').replace('#', '')).toLowerCase();
 
       viewMemories.classList.remove('is-visible');
       viewPost.classList.remove('is-visible');
@@ -757,7 +886,7 @@
     }
 
     /* ==========================================================================
-       6. Tooltip Helpers
+       7. Tooltip Helpers
        ========================================================================== */
     function showTooltip(cityName, clientX, clientY) {
       tooltipEl.textContent = cityName;
@@ -773,7 +902,7 @@
     }
 
     /* ==========================================================================
-       7. Lightweight Built-in World GeoJSON Fallback (Guaranteed Never Blank)
+       8. Inline World GeoJSON Fallback (Guaranteed Never Blank Offline)
        ========================================================================== */
     function getFallbackWorldGeoJSON() {
       return {
@@ -851,7 +980,7 @@
     }
 
     /* ==========================================================================
-       8. Load World Atlas (Dual CDN + Offline Fallback) & Render D3 Map
+       9. Load World Atlas (Dual CDN + Offline Fallback) & Render D3 Map
        ========================================================================== */
     async function loadWorldGeoJSON() {
       const urls = [
@@ -866,7 +995,7 @@
           const topology = await response.json();
           const countries = topojson.feature(topology, topology.objects.countries);
 
-          // Exclude Antarctica (id '010' / 10) for balanced editorial framing
+          // Exclude Antarctica for balanced editorial framing
           countries.features = countries.features.filter(
             (f) => String(f.id) !== '010' && Number(f.id) !== 10
           );
@@ -892,7 +1021,6 @@
       );
       const pathGenerator = d3.geoPath().projection(projection);
 
-      // Clear any prior nodes
       svg.selectAll('*').remove();
 
       const mapLayer = svg.append('g').attr('class', 'map-layer');
@@ -926,7 +1054,7 @@
       // Invisible hit target for effortless clicking & mobile tapping
       pinNodes.append('circle').attr('class', 'city-hit-area').attr('r', 14);
 
-      // Expanding cobalt-blue raindrop ripple ring
+      // Expanding Klein blue water-ripple ring
       pinNodes.append('circle').attr('class', 'city-ripple').attr('r', 5.5);
 
       // Hollow editorial circle
@@ -946,13 +1074,13 @@
         .on('click', (event, d) => {
           event.stopPropagation();
           hideTooltip();
-          window.location.hash = `#${d.id}`;
+          window.location.hash = `#${encodeURIComponent(d.id)}`;
         })
         .on('keydown', (event, d) => {
           if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
             hideTooltip();
-            window.location.hash = `#${d.id}`;
+            window.location.hash = `#${encodeURIComponent(d.id)}`;
           }
         });
 
@@ -990,13 +1118,14 @@
     }
 
     /* ==========================================================================
-       9. Initialize App
+       10. Initialize App
        ========================================================================== */
     window.addEventListener('hashchange', handleRoute);
-    window.addEventListener('DOMContentLoaded', () => {
-      renderAboutList();
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadSiteContent();
+      renderAboutView();
       handleRoute();
-      initMap();
+      await initMap();
     });
   </script>
 </body>
