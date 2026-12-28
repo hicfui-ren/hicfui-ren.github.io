@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "name": "Bangkok",
+      "lat": 13.7563,
+      "lng": 100.5018,
+      "date": "2024",
+      "weather": "Passing showers",
+      "cover": "",
+      "body": "Warm humid evenings, glowing alleyways, and a brief tropical shower that clears as quickly as it arrives."
+    },
+    {
+      "name": "Porto",
+      "lat": 41.1579,
+      "lng": -8.6291,
+      "date": "2024",
+      "weather": "Light drizzle",
+      "cover": "",
+      "body": "Blue azulejo tiles glistening after a light rain, steep cobblestone lanes, and wind sweeping across the Douro River at dusk."
+    },
+    {
+      "name": "Napoli",
+      "lat": 40.8518,
+      "lng": 14.2681,
+      "date": "2024",
+      "weather": "Sea breeze",
+      "cover": "",
+      "body": "Laundry strung above narrow streets, wood-fired pizza eaten standing up, and the open expanse of the bay beyond."
+    },
+    {
+      "name": "Brussels",
+      "lat": 50.8503,
+      "lng": 4.3517,
+      "date": "2024",
+      "weather": "Soft rain",
+      "cover": "",
+      "body": "Wet cobblestones reflecting café lights, quiet afternoons, and unhurried walks under a pale grey sky."
+    }
+  ]
+}
